@@ -20,7 +20,7 @@ export default async function LabPage() {
     <div className="space-y-6">
       <h1 className="font-pixel text-sm tracking-widest text-neon">LAB</h1>
       <p className="text-muted">
-        Public cartridges, a year of commits, and three continue files. Client
+        Public cartridges, a year of commits, and four continue files. Client
         work stays on the work page.
       </p>
       <RepoCartridges cartridges={cartridges} />

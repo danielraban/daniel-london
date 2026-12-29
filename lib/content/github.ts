@@ -38,4 +38,13 @@ export const featuredRepos: FeaturedRepo[] = [
     fallbackLanguage: "TypeScript",
     fallbackStatus: "LIVE",
   },
+  {
+    owner: "danielraban",
+    name: "pq-vault",
+    title: "Quantum Vault",
+    fallbackDescription: "Post-quantum SOL vault on Solana.",
+    fallbackUrl: "https://github.com/danielraban/pq-vault",
+    fallbackLanguage: "Rust",
+    fallbackStatus: "LIVE",
+  },
 ];
