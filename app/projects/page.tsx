@@ -5,7 +5,7 @@ import { profile } from "@/lib/content/profile";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: `Personal products by ${profile.name}: Oku and Blood Against Blackout.`,
+  description: `Personal products by ${profile.name}: Oku, Blood Against Blackout and Quantum Vault.`,
 };
 
 export default function ProjectsPage() {

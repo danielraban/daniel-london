@@ -29,4 +29,14 @@ export const projects: Project[] = [
       "A recovery meeting finder — help someone get to a room instead of a blackout.",
     stack: ["Next.js", "TypeScript"],
   },
+  {
+    name: "Quantum Vault",
+    url: "https://vault.daniel.london",
+    role: "Founder / builder",
+    status: "BETA",
+    tagline: "SOL that a quantum computer cannot take",
+    description:
+      "A post-quantum SOL vault on Solana. Funds move only with a hash-based Winternitz one-time signature, verified on-chain in about 35,000 compute units. Live on devnet.",
+    stack: ["Rust", "Solana", "Pinocchio", "WASM", "Next.js"],
+  },
 ];
