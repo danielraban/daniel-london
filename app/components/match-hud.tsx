@@ -6,7 +6,7 @@ import { matchLine, type NextMatchSnapshot } from "@/lib/football";
 
 function Crest({ src, alt }: { src: string | null; alt: string }) {
   return (
-    <div className="relative h-5 w-5 shrink-0 overflow-hidden bg-void">
+    <div className="relative h-5 w-5 shrink-0 overflow-hidden">
       {src ? (
         <Image
           src={src}
@@ -72,20 +72,14 @@ export function MatchHud() {
   return (
     <div
       aria-label={`West Ham next match: ${line}.`}
-      className="flex min-w-0 items-center gap-2 text-muted"
+      className="meta flex min-w-0 items-center gap-2"
     >
       <Crest src={match.homeCrest} alt={match.homeTla} />
       <Crest src={match.awayCrest} alt={match.awayTla} />
-      <span
-        className={`font-pixel shrink-0 text-[8px] tracking-widest ${
-          live ? "animate-blink text-magenta" : "text-cyan"
-        }`}
-      >
-        {live ? "IN PLAY" : "NEXT BOSS"}
+      <span className={`shrink-0 ${live ? "text-star" : "text-zinc-200"}`}>
+        {live ? "Live" : "Next match"}
       </span>
-      <span className="min-w-0 truncate font-pixel text-[8px] tracking-widest">
-        {line}
-      </span>
+      <span className="min-w-0 truncate">{line}</span>
     </div>
   );
 }

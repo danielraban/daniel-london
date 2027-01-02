@@ -27,11 +27,13 @@ export default async function MusicPage({
     await getSpotifySnapshot(timeRange);
 
   return (
-    <div className="space-y-6">
-      <h1 className="font-pixel text-sm tracking-widest text-neon">MUSIC</h1>
-      <p className="text-muted">
-        Techno, house, and whatever else is in the deck. Live from Spotify.
-      </p>
+    <div className="space-y-12 pt-12">
+      <div className="space-y-6">
+        <h1 className="page-title">Music</h1>
+        <p className="max-w-2xl text-zinc-400">
+          Techno, house, and whatever else is in the deck. Live from Spotify.
+        </p>
+      </div>
       <NowPlayingCard track={nowPlaying} status={status} />
       <PlaylistDeck playlists={playlists} />
       <HighScores

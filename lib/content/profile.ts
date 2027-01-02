@@ -25,7 +25,7 @@ export const profile = {
     },
     {
       title: "PRODUCTS",
-      body: "Outside client work I ship my own products. Oku is a mental health companion launching in the UK. Blood Against Blackout is a live recovery meeting finder. Both are in the projects cartridge.",
+      body: "Outside client work I ship my own products. Oku is a mental health companion launching in the UK. Blood Against Blackout is a live recovery meeting finder. Both are on the projects page.",
     },
     {
       title: "AI IN THE LOOP",

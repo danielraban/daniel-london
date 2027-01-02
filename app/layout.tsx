@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteShell } from "./components/site-shell";
-import { pressStart, vt323 } from "@/lib/fonts";
+import { inter } from "@/lib/fonts";
 import { profile } from "@/lib/content/profile";
 import "./globals.css";
 
@@ -32,17 +32,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07040f",
+  themeColor: "#0a0a0a",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en-GB"
-      className={`${pressStart.variable} ${vt323.variable} h-full`}
-    >
-      <body className="min-h-full">
+    <html lang="en-GB" className={inter.variable}>
+      <body>
         <SiteShell>{children}</SiteShell>
         <Analytics />
         <SpeedInsights />

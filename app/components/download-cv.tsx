@@ -1,15 +1,15 @@
-import { PixelButton } from "./pixel-button";
+import { ActionLink } from "./action-link";
 import { profile } from "@/lib/content/profile";
 
-export function DownloadCv({ variant = "magenta" }: { variant?: "cyan" | "magenta" }) {
+export function DownloadCv() {
   return (
-    <div className="flex flex-wrap gap-3">
-      <PixelButton href={profile.cvPath} variant={variant} external>
-        VIEW CV
-      </PixelButton>
-      <PixelButton href={profile.cvPath} variant={variant} download>
-        DOWNLOAD CV
-      </PixelButton>
-    </div>
+    <>
+      <ActionLink href={profile.cvPath} external>
+        View CV
+      </ActionLink>
+      <ActionLink href={profile.cvPath} download>
+        Download CV
+      </ActionLink>
+    </>
   );
 }

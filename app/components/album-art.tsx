@@ -11,15 +11,15 @@ export function AlbumArt({
 }) {
   const box =
     size === "hud"
-      ? "h-8 w-8 border-2"
+      ? "h-8 w-8 rounded"
       : size === "sm"
-        ? "h-12 w-12 border-2"
-        : "h-20 w-20 border-[3px]";
+        ? "h-12 w-12 rounded-md"
+        : "h-20 w-20 rounded-lg";
   const px = size === "hud" ? 32 : size === "sm" ? 48 : 80;
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden border-cyan bg-void ${box}`}
+      className={`relative shrink-0 overflow-hidden border border-zinc-800 bg-zinc-900 ${box}`}
     >
       {src ? (
         <Image
@@ -27,10 +27,10 @@ export function AlbumArt({
           alt={alt}
           fill
           sizes={`${px}px`}
-          className="object-cover [image-rendering:pixelated]"
+          className="object-cover"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center font-pixel text-[8px] text-muted">
+        <div className="flex h-full w-full items-center justify-center text-[10px] text-zinc-400">
           N/A
         </div>
       )}

@@ -15,7 +15,7 @@ export const featuredRepos: FeaturedRepo[] = [
     owner: "danielraban",
     name: "daniel-london",
     title: "daniel.london",
-    fallbackDescription: "This site — a retro HUD portfolio.",
+    fallbackDescription: "This site — my portfolio.",
     fallbackUrl: "https://github.com/danielraban/daniel-london",
     fallbackLanguage: "TypeScript",
     fallbackStatus: "LIVE",
