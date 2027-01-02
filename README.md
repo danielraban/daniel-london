@@ -2,7 +2,7 @@
 
 Personal site for Daniel Raban — senior software engineer in East London.
 
-Built with Next.js 16, Tailwind CSS v4, and a dark 8-bit HUD aesthetic.
+Built with Next.js 16, Tailwind CSS v4, and a minimal dark starfield aesthetic.
 
 ## Local
 

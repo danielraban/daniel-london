@@ -1,123 +1,87 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-void: #07040f;
-  --color-panel: #160b28;
-  --color-panel-2: #24143c;
-  --color-neon: #c77dff;
-  --color-magenta: #ff4fd8;
-  --color-cyan: #41ead4;
-  --color-text: #f4eaff;
-  --color-muted: #b39bcf;
-  --color-shadow: #5a189a;
-  --font-pixel: var(--font-press-start);
-  --font-crt: var(--font-vt323);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-star: hsl(50 100% 60%);
 }
 
-html,
-body {
-  background: var(--color-void);
-  color: var(--color-text);
-  min-height: 100%;
-}
-
-body {
-  font-family: var(--font-crt), ui-monospace, monospace;
-  font-size: 1.25rem;
-  line-height: 1.4;
+html {
+  background: #0a0a0a;
+  color: var(--color-zinc-100);
 }
 
 ::selection {
-  background: var(--color-magenta);
-  color: var(--color-void);
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-950);
 }
 
 @layer base {
-  a {
-    color: inherit;
+  :focus-visible {
+    outline: 2px solid var(--color-star);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 }
 
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
+@layer components {
+  .grid-backdrop {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 72px 72px;
   }
-  50%,
-  100% {
-    opacity: 0;
+
+  .hero-title {
+    @apply text-4xl leading-[1.05] font-semibold tracking-[0.08em] uppercase md:text-7xl;
+    animation: type-on 0.9s steps(12) both;
+  }
+
+  .page-title {
+    @apply text-3xl leading-[1.05] font-semibold tracking-[0.08em] uppercase md:text-5xl;
+    animation: type-on 0.6s steps(8) both;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold tracking-[0.18em] text-zinc-400 uppercase md:text-xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-zinc-800/90 bg-zinc-950/60 p-5 backdrop-blur-sm transition-colors hover:border-zinc-600;
+  }
+
+  .card-title {
+    @apply text-sm leading-snug font-medium tracking-[0.08em] text-zinc-100 uppercase md:text-base;
+  }
+
+  .meta {
+    @apply text-xs tracking-[0.16em] text-zinc-400 uppercase;
+  }
+
+  .chip {
+    @apply rounded border border-zinc-800 px-2 py-1 text-[10px] leading-normal tracking-[0.12em] text-zinc-400 uppercase;
+  }
+
+  .chip-live {
+    @apply border-star/40 text-star;
+  }
+
+  .action-link {
+    @apply inline-flex items-center gap-2 text-xs tracking-[0.22em] text-zinc-300 uppercase transition-colors hover:text-white;
   }
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 4px 4px 0 0 var(--color-shadow);
+/* Steps across the heading like typing. The text is in the HTML from the start. */
+@keyframes type-on {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  50% {
-    box-shadow: 4px 4px 0 0 var(--color-cyan);
+  to {
+    clip-path: inset(0);
   }
-}
-
-.animate-blink {
-  animation: blink 1.2s step-end infinite;
-}
-
-.crt-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 0.18) 0px,
-      rgb(0 0 0 / 0.18) 1px,
-      transparent 1px,
-      transparent 3px
-    ),
-    radial-gradient(ellipse at center, transparent 50%, rgb(0 0 0 / 0.45) 100%);
-}
-
-.pixel-panel {
-  background: var(--color-panel);
-  border: 3px solid var(--color-neon);
-  box-shadow: 4px 4px 0 0 var(--color-shadow);
-}
-
-.pixel-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-pixel), ui-monospace, monospace;
-  font-size: 0.625rem;
-  line-height: 1.6;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.75rem 1rem;
-  background: var(--color-panel-2);
-  color: var(--color-cyan);
-  border: 3px solid var(--color-cyan);
-  box-shadow: 4px 4px 0 0 var(--color-shadow);
-  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
-}
-
-.pixel-button:hover {
-  background: var(--color-cyan);
-  color: var(--color-void);
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 0 var(--color-shadow);
-}
-
-.pixel-button-magenta {
-  color: var(--color-magenta);
-  border-color: var(--color-magenta);
-}
-
-.pixel-button-magenta:hover {
-  background: var(--color-magenta);
-  color: var(--color-void);
 }
 
 .eq {
@@ -133,7 +97,7 @@ body {
   display: block;
   width: 2px;
   height: 30%;
-  background: var(--color-cyan);
+  background: var(--color-zinc-500);
   animation: eq-bar 0.7s ease-in-out infinite;
   animation-play-state: paused;
 }
@@ -159,6 +123,7 @@ body {
 }
 
 .eq-playing .eq-bar {
+  background: var(--color-star);
   animation-play-state: running;
 }
 
@@ -173,6 +138,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .page-title {
+    animation: none;
+  }
+
   .eq-bar {
     animation: none;
     height: 50%;
@@ -194,23 +164,24 @@ body {
 
 .power-cell {
   display: block;
-  width: 10px;
-  height: 10px;
-  background: var(--color-panel);
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--color-zinc-900);
 }
 
 .power-cell-1 {
-  background: var(--color-panel-2);
+  background: color-mix(in srgb, var(--color-star) 25%, var(--color-zinc-900));
 }
 
 .power-cell-2 {
-  background: var(--color-shadow);
+  background: color-mix(in srgb, var(--color-star) 50%, var(--color-zinc-900));
 }
 
 .power-cell-3 {
-  background: var(--color-magenta);
+  background: color-mix(in srgb, var(--color-star) 75%, var(--color-zinc-900));
 }
 
 .power-cell-4 {
-  background: var(--color-cyan);
+  background: var(--color-star);
 }

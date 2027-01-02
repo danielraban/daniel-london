@@ -1,23 +1,28 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { profile } from "@/lib/content/profile";
+import { ArrowIcon } from "./arrow-icon";
 
-type PixelButtonProps = {
+type ActionLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: "cyan" | "magenta";
   download?: boolean;
   external?: boolean;
 };
 
-export function PixelButton({
+export function ActionLink({
   href,
   children,
-  variant = "cyan",
   download,
   external,
-}: PixelButtonProps) {
-  const className = `pixel-button ${variant === "magenta" ? "pixel-button-magenta" : ""}`;
+}: ActionLinkProps) {
+  const className = "action-link group";
+  const content = (
+    <>
+      {children}
+      <ArrowIcon />
+    </>
+  );
 
   if (external || href.startsWith("http") || href.startsWith("mailto:")) {
     return (
@@ -27,7 +32,7 @@ export function PixelButton({
         target={href.startsWith("mailto:") ? undefined : "_blank"}
         rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
       >
-        {children}
+        {content}
       </a>
     );
   }
@@ -35,14 +40,14 @@ export function PixelButton({
   if (download) {
     return (
       <a href={href} className={className} download={profile.cvFilename}>
-        {children}
+        {content}
       </a>
     );
   }
 
   return (
     <Link href={href} className={className}>
-      {children}
+      {content}
     </Link>
   );
 }

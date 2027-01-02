@@ -50,22 +50,22 @@ export function StereoHud() {
   const track = payload?.nowPlaying ?? null;
   const authFailed = payload !== null && status !== "ok";
   const label = authFailed
-    ? "STEREO OFF"
+    ? "Spotify unavailable"
     : track
       ? track.isPlaying
-        ? "ON AIR"
-        : "PAUSED"
-      : "STEREO OFF";
+        ? "Now playing"
+        : "Paused"
+      : "Not playing";
   const detail = track ? `${track.name} — ${track.artists}` : "";
   const aria = track
     ? `${label}: ${track.name} by ${track.artists}. Open music.`
-    : "Stereo off. Open music.";
+    : `${label}. Open music.`;
 
   return (
     <Link
       href="/music"
       aria-label={aria}
-      className="flex min-w-0 items-center gap-2 text-muted hover:text-cyan"
+      className="meta flex min-w-0 items-center gap-2 transition-colors hover:text-white"
     >
       {track ? (
         <AlbumArt
@@ -75,17 +75,15 @@ export function StereoHud() {
         />
       ) : null}
       <span
-        className={`font-pixel shrink-0 text-[8px] tracking-widest ${
-          track?.isPlaying ? "animate-blink text-magenta" : "text-cyan"
+        className={`shrink-0 ${
+          track?.isPlaying ? "text-star" : "text-zinc-200"
         }`}
       >
         {label}
       </span>
       <Equalizer playing={Boolean(track?.isPlaying)} />
       {detail ? (
-        <span className="min-w-0 truncate font-pixel text-[8px] tracking-widest">
-          {detail}
-        </span>
+        <span className="min-w-0 truncate">{detail}</span>
       ) : null}
     </Link>
   );

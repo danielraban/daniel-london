@@ -22,8 +22,7 @@ export const uses = [
     items: [
       "Next.js 16",
       "Tailwind v4",
-      "Press Start 2P",
-      "VT323",
+      "Inter",
       "Spotify Web API",
     ],
   },

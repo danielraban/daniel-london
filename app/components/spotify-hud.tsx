@@ -7,7 +7,7 @@ import {
   type SpotifyTimeRange,
   type SpotifyTrack,
 } from "@/lib/spotify";
-import { PixelButton } from "./pixel-button";
+import { ActionLink } from "./action-link";
 import { AlbumArt, Equalizer } from "./album-art";
 import type { Playlist } from "@/lib/content/music";
 
@@ -22,14 +22,11 @@ function ProgressBar({
     durationMs > 0 ? Math.min(100, (progressMs / durationMs) * 100) : 0;
 
   return (
-    <div className="mt-4">
-      <div className="h-2 border-2 border-cyan bg-void">
-        <div
-          className="h-full bg-magenta"
-          style={{ width: `${pct}%` }}
-        />
+    <div className="mt-5">
+      <div className="h-1 overflow-hidden rounded-full bg-zinc-800">
+        <div className="h-full bg-star" style={{ width: `${pct}%` }} />
       </div>
-      <p className="font-pixel mt-2 flex justify-between text-[8px] tracking-widest text-muted">
+      <p className="meta mt-2 flex justify-between">
         <span>{formatMs(progressMs)}</span>
         <span>{formatMs(durationMs)}</span>
       </p>
@@ -47,23 +44,23 @@ export function NowPlayingCard({
   const authFailed = status !== "ok";
 
   return (
-    <section className="pixel-panel p-4 sm:p-5">
+    <section className="card">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="font-pixel text-[10px] tracking-widest text-magenta">
+        <h2 className="meta">
           {authFailed
-            ? "STEREO UNPLUGGED"
+            ? "Spotify unavailable"
             : track
               ? track.isPlaying
-                ? "NOW PLAYING"
-                : "PAUSED"
-              : "NOW PLAYING: ---"}
-        </p>
+                ? "Now playing"
+                : "Paused"
+              : "Not playing"}
+        </h2>
         <Equalizer playing={Boolean(track?.isPlaying)} />
       </div>
       {authFailed ? (
-        <p className="text-muted">
+        <p className="text-sm text-zinc-400">
           Spotify login expired. Once a new refresh token is on Vercel, this
-          cartridge will play again.
+          will play again.
         </p>
       ) : track ? (
         <>
@@ -71,15 +68,15 @@ export function NowPlayingCard({
             href={track.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex gap-4 hover:text-cyan"
+            className="group flex items-center gap-4"
           >
             <AlbumArt src={track.albumImage} alt={`${track.album} cover`} />
             <div className="min-w-0">
-              <p className="font-pixel truncate text-[11px] leading-5 text-text">
+              <p className="truncate font-medium text-zinc-100 group-hover:underline">
                 {track.name}
               </p>
-              <p className="truncate text-muted">{track.artists}</p>
-              <p className="truncate text-sm text-neon">{track.album}</p>
+              <p className="truncate text-sm text-zinc-300">{track.artists}</p>
+              <p className="truncate text-sm text-zinc-400">{track.album}</p>
             </div>
           </a>
           <ProgressBar
@@ -88,8 +85,8 @@ export function NowPlayingCard({
           />
         </>
       ) : (
-        <p className="text-muted">
-          No cassette in the deck. Check back when the stereo is on.
+        <p className="text-sm text-zinc-400">
+          Nothing on right now. Check back when the stereo is on.
         </p>
       )}
     </section>
@@ -104,17 +101,19 @@ export function RecentlyPlayedList({
   status: SpotifyAuthStatus;
 }) {
   return (
-    <section className="pixel-panel p-4 sm:p-5">
-      <p className="font-pixel mb-4 text-[10px] tracking-widest text-cyan">
-        RECENTLY PLAYED
-      </p>
-      {status !== "ok" ? (
-        <p className="text-muted">SIGNAL LOST. Spotify needs a new login.</p>
-      ) : tracks.length === 0 ? (
-        <p className="text-muted">No recent tracks to display.</p>
-      ) : (
-        <TrackList tracks={tracks} />
-      )}
+    <section>
+      <h2 className="section-title mb-8">Recently played</h2>
+      <div className="card">
+        {status !== "ok" ? (
+          <p className="text-sm text-zinc-400">
+            Spotify unavailable. It needs a new login.
+          </p>
+        ) : tracks.length === 0 ? (
+          <p className="text-sm text-zinc-400">No recent tracks to display.</p>
+        ) : (
+          <TrackList tracks={tracks} />
+        )}
+      </div>
     </section>
   );
 }
@@ -128,9 +127,9 @@ function TrackList({ tracks }: { tracks: SpotifyTrack[] }) {
             href={track.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 hover:text-cyan"
+            className="group flex items-center gap-3"
           >
-            <span className="font-pixel w-6 shrink-0 text-[10px] text-magenta">
+            <span className="w-6 shrink-0 text-xs text-zinc-400 tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </span>
             <AlbumArt
@@ -139,8 +138,10 @@ function TrackList({ tracks }: { tracks: SpotifyTrack[] }) {
               size="sm"
             />
             <div className="min-w-0">
-              <p className="truncate font-medium leading-5">{track.name}</p>
-              <p className="truncate text-sm text-muted">{track.artists}</p>
+              <p className="truncate text-sm font-medium group-hover:underline">
+                {track.name}
+              </p>
+              <p className="truncate text-sm text-zinc-400">{track.artists}</p>
             </div>
           </a>
         </li>
@@ -150,9 +151,9 @@ function TrackList({ tracks }: { tracks: SpotifyTrack[] }) {
 }
 
 const RANGE_TABS: { id: SpotifyTimeRange; label: string }[] = [
-  { id: "short_term", label: "THIS MONTH" },
-  { id: "medium_term", label: "THIS SEASON" },
-  { id: "long_term", label: "ALL TIME" },
+  { id: "short_term", label: "This month" },
+  { id: "medium_term", label: "This season" },
+  { id: "long_term", label: "All time" },
 ];
 
 export function HighScores({
@@ -169,12 +170,10 @@ export function HighScores({
   const empty = artists.length === 0 && tracks.length === 0;
 
   return (
-    <section className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-pixel text-[10px] tracking-widest text-magenta">
-          HIGH SCORES
-        </h2>
-        <nav aria-label="Score range" className="flex flex-wrap gap-2">
+    <section>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <h2 className="section-title">Top listens</h2>
+        <nav aria-label="Time range" className="flex flex-wrap gap-2">
           {RANGE_TABS.map((tab) => {
             const active = tab.id === timeRange;
             return (
@@ -182,10 +181,10 @@ export function HighScores({
                 key={tab.id}
                 href={`/music?range=${tab.id}`}
                 scroll={false}
-                className={`font-pixel border-2 px-3 py-2 text-[10px] leading-none tracking-widest ${
+                className={`rounded border px-3 py-2 text-[11px] leading-none tracking-[0.12em] uppercase transition-colors ${
                   active
-                    ? "border-magenta bg-magenta text-void"
-                    : "border-panel-2 text-text hover:border-cyan hover:text-cyan"
+                    ? "border-zinc-100 bg-zinc-100 text-zinc-950"
+                    : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white"
                 }`}
                 aria-current={active ? "page" : undefined}
               >
@@ -196,53 +195,54 @@ export function HighScores({
         </nav>
       </div>
       {status !== "ok" ? (
-        <div className="pixel-panel p-4 sm:p-5">
-          <p className="text-muted">SIGNAL LOST. Spotify needs a new login.</p>
+        <div className="card">
+          <p className="text-sm text-zinc-400">
+            Spotify unavailable. It needs a new login.
+          </p>
         </div>
       ) : empty ? (
-        <div className="pixel-panel p-4 sm:p-5">
-          <p className="text-muted">
-            Scores locked. Re-auth the stereo with top-listen access.
+        <div className="card">
+          <p className="text-sm text-zinc-400">
+            Top listens unavailable. Spotify needs a login with top-listen
+            access.
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="pixel-panel p-4 sm:p-5">
-            <p className="font-pixel mb-4 text-[10px] tracking-widest text-cyan">
-              TOP ARTISTS
-            </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="card">
+            <h3 className="meta mb-5">Top artists</h3>
             {artists.length === 0 ? (
-              <p className="text-muted">No artists in this range.</p>
+              <p className="text-sm text-zinc-400">No artists in this range.</p>
             ) : (
-              <ol className="grid grid-cols-2 gap-3">
+              <ol className="grid grid-cols-2 gap-4">
                 {artists.map((artist, index) => (
-                  <li key={artist.id}>
+                  <li key={artist.id} className="min-w-0">
                     <a
                       href={artist.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block hover:text-cyan"
+                      className="group block"
                     >
                       <AlbumArt
                         src={artist.image}
                         alt={`${artist.name} photo`}
                       />
-                      <p className="font-pixel mt-2 text-[8px] leading-4 text-magenta">
+                      <p className="mt-2 text-xs text-zinc-400 tabular-nums">
                         {String(index + 1).padStart(2, "0")}
                       </p>
-                      <p className="truncate text-sm">{artist.name}</p>
+                      <p className="truncate text-sm font-medium group-hover:underline">
+                        {artist.name}
+                      </p>
                     </a>
                   </li>
                 ))}
               </ol>
             )}
           </div>
-          <div className="pixel-panel p-4 sm:p-5">
-            <p className="font-pixel mb-4 text-[10px] tracking-widest text-cyan">
-              TOP TRACKS
-            </p>
+          <div className="card">
+            <h3 className="meta mb-5">Top tracks</h3>
             {tracks.length === 0 ? (
-              <p className="text-muted">No tracks in this range.</p>
+              <p className="text-sm text-zinc-400">No tracks in this range.</p>
             ) : (
               <TrackList tracks={tracks} />
             )}
@@ -255,20 +255,14 @@ export function HighScores({
 
 export function PlaylistDeck({ playlists }: { playlists: Playlist[] }) {
   return (
-    <section className="space-y-4">
-      <h2 className="font-pixel text-[10px] tracking-widest text-cyan">
-        THE DECK
-      </h2>
-      <div className="grid gap-3 sm:grid-cols-3">
+    <section>
+      <h2 className="section-title mb-8">Playlists</h2>
+      <div className="grid gap-4 md:grid-cols-3">
         {playlists.map((playlist) => (
-          <article key={playlist.url} className="pixel-panel flex flex-col p-4">
-            <h3 className="font-pixel text-[11px] leading-5 text-neon">
-              {playlist.name.toUpperCase()}
-            </h3>
-            <p className="mt-2 flex-1 text-sm text-muted">{playlist.tagline}</p>
-            <div className="mt-4">
-              <PixelButton href={playlist.url}>PLAY</PixelButton>
-            </div>
+          <article key={playlist.url} className="card">
+            <h3 className="card-title">{playlist.name}</h3>
+            <p className="mt-2 mb-4 text-sm text-zinc-400">{playlist.tagline}</p>
+            <ActionLink href={playlist.url}>Listen</ActionLink>
           </article>
         ))}
       </div>

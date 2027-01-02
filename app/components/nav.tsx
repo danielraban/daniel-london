@@ -4,23 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/", label: "HOME" },
-  { href: "/about", label: "ABOUT" },
-  { href: "/work", label: "WORK" },
-  { href: "/projects", label: "PROJECTS" },
-  { href: "/lab", label: "LAB" },
-  { href: "/music", label: "MUSIC" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/projects", label: "Projects" },
+  { href: "/lab", label: "Lab" },
+  { href: "/music", label: "Music" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav
-      aria-label="Main"
-      className="pixel-panel mb-6 flex flex-wrap items-center gap-1 px-2 py-2"
-    >
+    <nav aria-label="Main" className="flex flex-wrap gap-x-5 gap-y-1">
       {items.map((item) => {
         const active =
           item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -29,14 +26,12 @@ export function Nav() {
           <Link
             key={item.href}
             href={item.href}
-            className={`font-pixel px-2 py-2 text-[10px] leading-none tracking-widest ${
-              active
-                ? "bg-magenta text-void"
-                : "text-neon hover:bg-panel-2 hover:text-cyan"
+            className={`py-1 text-xs tracking-[0.16em] uppercase underline-offset-8 transition-colors hover:text-white ${
+              active ? "text-white underline" : "text-zinc-400"
             }`}
             aria-current={active ? "page" : undefined}
           >
-            {active ? `>${item.label}` : item.label}
+            {item.label}
           </Link>
         );
       })}

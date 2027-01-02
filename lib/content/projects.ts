@@ -6,6 +6,7 @@ export type Project = {
   tagline: string;
   description: string;
   stack: string[];
+  image: string;
 };
 
 export const projects: Project[] = [
@@ -18,6 +19,7 @@ export const projects: Project[] = [
     description:
       "A mental health companion for mood, medication, focus, journaling, community, and a private AI listener. Launching in the UK on iOS and Android.",
     stack: ["Next.js", "TypeScript", "AI", "iOS", "Android"],
+    image: "/projects/oku.jpg",
   },
   {
     name: "Blood Against Blackout",
@@ -28,6 +30,7 @@ export const projects: Project[] = [
     description:
       "A recovery meeting finder — help someone get to a room instead of a blackout.",
     stack: ["Next.js", "TypeScript"],
+    image: "/projects/blood-against-blackout.jpg",
   },
   {
     name: "Quantum Vault",
@@ -38,5 +41,6 @@ export const projects: Project[] = [
     description:
       "A post-quantum SOL vault on Solana. Funds move only with a hash-based Winternitz one-time signature, verified on-chain in about 35,000 compute units. Live on devnet.",
     stack: ["Rust", "Solana", "Pinocchio", "WASM", "Next.js"],
+    image: "/projects/quantum-vault.jpg",
   },
 ];
